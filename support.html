@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — DayForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #111125;
+      --surface:   #1a1a35;
+      --border:    #2a2a50;
+      --orange:    #FF6B35;
+      --teal:      #5DD9D0;
+      --text:      #e8e8f0;
+      --muted:     #9090b0;
+      --radius:    10px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      padding: 0 20px 60px;
+    }
+
+    .page-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #FF6B35 0%, #e63900 60%, #5DD9D0 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* ── Section heading ── */
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    section {
+      margin-bottom: 52px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    /* ── FAQ accordion (CSS-only) ── */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* hide checkbox */
+    .faq-toggle {
+      display: none;
+    }
+
+    .faq-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 500;
+      color: var(--text);
+      font-size: 15px;
+      gap: 12px;
+    }
+
+    .faq-label:hover {
+      background: rgba(255,107,53,0.06);
+    }
+
+    .faq-arrow {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255,107,53,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--orange);
+      transition: transform 0.2s;
+    }
+
+    .faq-toggle:checked + .faq-label .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .faq-toggle:checked ~ .faq-body {
+      max-height: 600px;
+    }
+
+    .faq-body-inner {
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 15px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      line-height: 1.7;
+    }
+
+    .faq-body-inner p { color: var(--muted); }
+    .faq-body-inner p:last-child { margin-bottom: 0; }
+
+    .faq-body-inner ol, .faq-body-inner ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .faq-body-inner li {
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .faq-body-inner strong { color: var(--text); }
+
+    /* ── Contact section ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255,107,53,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .contact-info-text p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-email-link {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    .contact-email-link:hover {
+      text-decoration: underline;
+    }
+
+    .contact-note {
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Tip box ── */
+    .tip {
+      background: rgba(93,217,208,0.08);
+      border: 1px solid rgba(93,217,208,0.25);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: var(--teal);
+    }
+
+    .tip strong { color: var(--teal); }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1 1 100%;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--orange); }
+    .footer-links a.active { color: var(--orange); font-weight: 500; }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 26px; }
+      .contact-card-top { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⚒️</div>
+      <span class="brand-name">DayForge</span>
+    </div>
+    <h1>Support</h1>
+    <p class="tagline">We're here to help you forge better habits.</p>
+  </header>
+
+  <!-- FAQ -->
+  <section>
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-list">
+
+      <!-- Q1 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q1" />
+        <label class="faq-label" for="q1">
+          How do I cancel my Pro subscription?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>Subscriptions are managed through your Apple ID — not from within the app. To cancel:</p>
+            <ol>
+              <li>Open the iPhone <strong>Settings</strong> app.</li>
+              <li>Tap your name at the top, then tap <strong>Subscriptions</strong>.</li>
+              <li>Find <strong>DayForge</strong> in the list and tap it.</li>
+              <li>Tap <strong>Cancel Subscription</strong> and confirm.</li>
+            </ol>
+            <p>
+              Cancellation takes effect at the end of your current billing period. You keep full Pro
+              access until then — nothing is lost immediately.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q2" />
+        <label class="faq-label" for="q2">
+          How do I restore my purchases on a new device?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>
+              Open DayForge, go to the <strong>Settings</strong> tab, and tap
+              <strong>Restore Purchases</strong>. Sign in with the same Apple ID you used when
+              you originally purchased Pro, and your subscription or lifetime access will be restored
+              automatically.
+            </p>
+            <p>
+              Make sure you are signed in to the correct Apple ID on the new device before restoring.
+              Purchases are tied to your Apple ID, not your DayForge account.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q3" />
+        <label class="faq-label" for="q3">
+          How do I delete my data?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>You have two options depending on what you want to delete:</p>
+            <p>
+              <strong>Delete all local habit data:</strong> Go to <strong>Settings</strong> &rarr;
+              <strong>Delete All Data</strong>. This permanently wipes all habits, streaks, and
+              completion records from your device. This cannot be undone.
+            </p>
+            <p>
+              <strong>Delete your account (including cloud data):</strong> Go to
+              <strong>Settings</strong> &rarr; <strong>Account</strong> &rarr;
+              <strong>Delete Account</strong>. This removes your email and all synced data from our
+              servers within 30 days.
+            </p>
+            <p>
+              If you have trouble accessing either option, email us and we will delete your data manually.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q4" />
+        <label class="faq-label" for="q4">
+          What is a Streak Freeze?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>
+              A <strong>Streak Freeze</strong> protects your streak on a day when you miss a habit
+              check-in. Instead of your streak resetting to zero, it is preserved as if you had
+              completed the habit.
+            </p>
+            <p>
+              <strong>Free users</strong> get 1 freeze per month. <strong>Pro users</strong> get
+              3 freezes per month. Freezes do not carry over to the next month — use them or lose them.
+            </p>
+            <p>
+              To apply a freeze, open the habit on the day you missed it and tap the freeze option
+              before midnight of that day. Freezes are applied per-habit.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q5" />
+        <label class="faq-label" for="q5">
+          Why isn't my streak showing correctly?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>Streaks are calculated using your device's local time zone. A few things to check:</p>
+            <ul>
+              <li>Make sure your device's date and time are set to "Automatic" in iOS Settings.</li>
+              <li>Streaks reset at midnight in your local time zone, not UTC.</li>
+              <li>If you travel across time zones, the rollover follows your current device time.</li>
+              <li>If a streak still looks wrong after checking those, please contact us with details about the affected habit.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q6" />
+        <label class="faq-label" for="q6">
+          How do XP and levels work?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>
+              <strong>XP (Experience Points)</strong> are earned every time you check in a habit —
+              10 XP per completion, across all habits. Your total XP never decreases, even if a
+              streak resets.
+            </p>
+            <p>
+              <strong>Account level</strong> is based on your total XP and goes from Novice (Lv.1)
+              up to Legend (Lv.7). Tap the XP chip in the top-right corner of the Today screen to
+              see your progress towards the next level.
+            </p>
+            <p>
+              Each individual habit also has its own <strong>habit level</strong> (Rookie through
+              Legend), based on how many times you have completed that specific habit.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q7" />
+        <label class="faq-label" for="q7">
+          My notifications aren't working — how do I fix this?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>First, check that DayForge has notification permission:</p>
+            <ol>
+              <li>Open iPhone <strong>Settings</strong>.</li>
+              <li>Scroll down and tap <strong>DayForge</strong>.</li>
+              <li>Tap <strong>Notifications</strong> and make sure "Allow Notifications" is on.</li>
+            </ol>
+            <p>
+              Then, in DayForge, open the <strong>Settings</strong> tab and confirm that the reminder
+              time is set for the habit you want to receive notifications for.
+            </p>
+            <p>
+              If notifications are enabled but still not arriving, try force-quitting the app and
+              reopening it — this triggers DayForge to reschedule all reminders.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q8" />
+        <label class="faq-label" for="q8">
+          Can I use DayForge on multiple devices?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>
+              Yes — if you create a DayForge account (using email), your habits and completion
+              history will sync across all your iOS devices when you sign in with the same account.
+            </p>
+            <p>
+              Cloud sync is optional. If you use DayForge as a guest, all data is stored locally on
+              the device only.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="faq-item">
+        <input type="checkbox" class="faq-toggle" id="q9" />
+        <label class="faq-label" for="q9">
+          How do I request a refund?
+          <span class="faq-arrow">&#9660;</span>
+        </label>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            <p>
+              All purchases go through Apple, so refunds must be requested through Apple directly.
+              To submit a refund request:
+            </p>
+            <ol>
+              <li>Visit <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</li>
+              <li>Sign in with your Apple ID.</li>
+              <li>Find the DayForge purchase and tap <strong>Request a Refund</strong>.</li>
+            </ol>
+            <p>Apple typically responds within a few days. We are unable to issue refunds directly.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /faq-list -->
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <h2>Contact Us</h2>
+
+    <div class="tip">
+      <strong>Tip:</strong> Before emailing, check the FAQ above — most common questions are answered there. If you still need help, we're happy to hear from you.
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-card-top">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info-text">
+          <p>Email support</p>
+          <a class="contact-email-link" href="mailto:daniyali7@gmail.com">daniyali7@gmail.com</a>
+        </div>
+      </div>
+      <p class="contact-note">
+        We aim to reply within <strong style="color:var(--text);">2 business days</strong>. Please include your iOS version, app version (visible in Settings), and a description of the issue. If reporting a bug, screenshots are very helpful.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="footer-copy">&copy; 2026 DayForge by Daniyal. All rights reserved.</p>
+    <nav class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="support.html" class="active">Support</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>

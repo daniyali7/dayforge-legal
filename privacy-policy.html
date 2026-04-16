@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DayForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #111125;
+      --surface:   #1a1a35;
+      --border:    #2a2a50;
+      --orange:    #FF6B35;
+      --teal:      #5DD9D0;
+      --text:      #e8e8f0;
+      --muted:     #9090b0;
+      --radius:    10px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      padding: 0 20px 60px;
+    }
+
+    .page-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #FF6B35 0%, #e63900 60%, #5DD9D0 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .effective-date {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .effective-date span {
+      color: var(--orange);
+      font-weight: 500;
+    }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    li:last-child { margin-bottom: 0; }
+
+    /* ── Info card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    /* ── Third-party table ── */
+    .service-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .service-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .service-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .service-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .service-link {
+      font-size: 13px;
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .service-link:hover { text-decoration: underline; }
+
+    /* ── Inline link ── */
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    /* ── Contact box ── */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+
+    .contact-box p { margin-bottom: 6px; }
+
+    .contact-email {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--orange);
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1 1 100%;
+      margin-bottom: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--orange); }
+
+    .footer-links a.active { color: var(--orange); font-weight: 500; }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 26px; }
+      h2 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⚒️</div>
+      <span class="brand-name">DayForge</span>
+    </div>
+    <h1>Privacy Policy</h1>
+    <p class="effective-date">Effective date: <span>April 17, 2026</span></p>
+  </header>
+
+  <section>
+    <p>
+      DayForge ("the app," "we," "our," or "us") is built by Daniyal (daniyali7). We take your privacy
+      seriously. This policy explains what data we collect, why we collect it, and how it is used.
+      By using DayForge you agree to the practices described here.
+    </p>
+  </section>
+
+  <!-- 1 -->
+  <section>
+    <h2>1. Data We Collect</h2>
+
+    <div class="card">
+      <div class="card-title">Stored locally on your device</div>
+      <ul>
+        <li><strong>Habit data</strong> — names, emoji, colors, and reminder times for habits you create.</li>
+        <li><strong>Completion records</strong> — dates on which you marked a habit complete.</li>
+        <li><strong>Streak &amp; freeze data</strong> — current streak, best streak, and streak-freeze events.</li>
+        <li><strong>Badge history</strong> — badges you have earned and when.</li>
+        <li><strong>App settings</strong> — your preferences (theme, notifications, etc.).</li>
+        <li><strong>Display name</strong> — the first name you enter during onboarding (stored locally only).</li>
+      </ul>
+      <p style="margin-top:12px;font-size:14px;color:var(--muted);">
+        All of the above is stored in a local SQLite database on your device.
+        It never leaves your device unless you create an account and enable cloud sync.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Collected if you create an account (optional)</div>
+      <ul>
+        <li><strong>Email address</strong> — used to identify your account and enable cloud sync via Supabase.</li>
+        <li><strong>Synced habit &amp; completion data</strong> — a copy of your local data stored in our Supabase database to enable multi-device access and backup.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Collected automatically (anonymised)</div>
+      <ul>
+        <li><strong>Usage events</strong> — anonymised product analytics via PostHog (e.g. which screens are visited, feature usage frequency). No personally identifiable information is sent. You can opt out in Settings.</li>
+        <li><strong>Crash reports</strong> — anonymous stack traces via Sentry to help us diagnose and fix bugs.</li>
+        <li><strong>Subscription status</strong> — RevenueCat links your in-app purchase status to your Apple ID to verify active subscriptions. We do not store or access your payment card details.</li>
+        <li><strong>Push notification token</strong> — a device token used to deliver local reminder notifications. Stored locally and, if you have an account, in Supabase to support future cross-device notifications.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2. How We Use Your Data</h2>
+    <ul>
+      <li>To operate core app features — streaks, habit tracking, badges, and reminders.</li>
+      <li>To sync your data across devices if you have signed in to an account.</li>
+      <li>To process and verify subscription purchases via RevenueCat.</li>
+      <li>To improve the app using aggregated, anonymised analytics.</li>
+      <li>To diagnose crashes and fix bugs using anonymised error reports.</li>
+    </ul>
+    <p>We do <strong>not</strong> sell your data to third parties. We do <strong>not</strong> use your data for advertising.</p>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3. Third-Party Services</h2>
+    <p>DayForge uses the following third-party services. Each has its own privacy policy linked below.</p>
+    <ul class="service-list">
+      <li>
+        <span class="service-name">Supabase</span>
+        <span class="service-desc">Cloud database &amp; authentication. Used only if you create an account. Data stored in US-East AWS region.</span>
+        <a class="service-link" href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a>
+      </li>
+      <li>
+        <span class="service-name">RevenueCat</span>
+        <span class="service-desc">Subscription management. Links your Apple ID purchase receipt to your subscription entitlement. No card details are shared with us.</span>
+        <a class="service-link" href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a>
+      </li>
+      <li>
+        <span class="service-name">PostHog</span>
+        <span class="service-desc">Product analytics. Events are anonymised before transmission — no name, email, or device identifier is included. Can be opted out in Settings.</span>
+        <a class="service-link" href="https://posthog.com/privacy" target="_blank" rel="noopener">posthog.com/privacy</a>
+      </li>
+      <li>
+        <span class="service-name">Sentry</span>
+        <span class="service-desc">Crash reporting. Sends anonymous stack traces when the app crashes. No habit content or personal data is included in crash reports.</span>
+        <a class="service-link" href="https://sentry.io/privacy/" target="_blank" rel="noopener">sentry.io/privacy</a>
+      </li>
+      <li>
+        <span class="service-name">Apple (App Store / StoreKit)</span>
+        <span class="service-desc">All payment processing occurs through Apple. We never see or store your payment details. See Apple's privacy policy for details on how App Store purchases are handled.</span>
+        <a class="service-link" href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4. Data Retention</h2>
+    <p>
+      <strong>Local data</strong> is retained on your device until you delete it via the in-app
+      "Delete All Data" option in Settings, or until you uninstall the app.
+    </p>
+    <p>
+      <strong>Account data</strong> (if you created an account) is retained in Supabase until you
+      delete your account. You can delete your account from within the app in Settings &rarr; Account.
+      Upon deletion, all your data is permanently removed from our servers within 30 days.
+    </p>
+    <p>
+      <strong>Analytics</strong> data is retained by PostHog in aggregated form for up to 12 months.
+      Because it is anonymised, individual deletion is not possible once transmitted.
+    </p>
+    <p>
+      <strong>Crash reports</strong> are retained by Sentry for 90 days.
+    </p>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5. Your Rights</h2>
+    <p>Depending on your location, you may have the following rights:</p>
+    <ul>
+      <li><strong>Access</strong> — request a copy of the personal data we hold about you.</li>
+      <li><strong>Correction</strong> — request correction of inaccurate data.</li>
+      <li><strong>Deletion</strong> — request deletion of your account and associated data. You can also do this directly in-app at any time.</li>
+      <li><strong>Opt-out of analytics</strong> — disable PostHog analytics in Settings at any time.</li>
+      <li><strong>Portability</strong> — export your habit data as CSV from Settings (Pro feature).</li>
+    </ul>
+    <p>To exercise any of these rights, contact us at the email below.</p>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <h2>6. Children's Privacy</h2>
+    <p>
+      DayForge is not directed at children under the age of 13. We do not knowingly collect personal
+      information from children. If you believe a child has provided us with personal information,
+      please contact us so we can delete it.
+    </p>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <h2>7. Data Security</h2>
+    <p>
+      Local data is secured by your device's built-in protections (iOS file-system encryption and
+      app sandboxing). Account data transmitted to Supabase uses TLS in transit and is encrypted at
+      rest. We take reasonable steps to protect your information, but no system is completely secure.
+    </p>
+  </section>
+
+  <!-- 8 -->
+  <section>
+    <h2>8. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. When we do, we will update the effective
+      date at the top of this page. For material changes, we will notify you via an in-app notice.
+      Continued use of DayForge after a change constitutes acceptance of the updated policy.
+    </p>
+  </section>
+
+  <!-- 9 -->
+  <section>
+    <h2>9. Contact Us</h2>
+    <p>If you have questions about this policy or wish to exercise your data rights, please reach out:</p>
+    <div class="contact-box">
+      <p style="color:var(--muted);font-size:14px;">Email</p>
+      <p class="contact-email">daniyali7@gmail.com</p>
+      <p style="margin-top:10px;font-size:14px;color:var(--muted);">
+        We aim to respond within 5 business days.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="footer-copy">&copy; 2026 DayForge by Daniyal. All rights reserved.</p>
+    <nav class="footer-links">
+      <a href="privacy-policy.html" class="active">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>
